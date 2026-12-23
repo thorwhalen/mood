@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.8049361705780029,
+  "commit_message": "Mood scores do not depend on the batch; ordinal classifiers score the expected rank\n\n- minmax uses the limits of the predictions for the training data, learned by fit.\n- A classifier of more than two classes scores the expected rank, not the probability\n  of its second class.\n- Cross-validation gives rank correlations, and get_best_model leaves out the models\n  without a value for the metric.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "8b5b1eacbd93df9afd0833f538458fdbe79c22b6",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 229,
+      "comment_lines_ratio": 0.06192536506219578,
+      "docs_lines": 574,
+      "empty_lines": 677,
+      "empty_lines_ratio": 0.183071930773391,
+      "files_analyzed": 10,
+      "function_lines": 2993,
+      "function_lines_ratio": 0.8093564088696593,
+      "mean_lines_per_function": 29.34313725490196,
+      "num_classes": 6,
+      "num_functions": 102,
+      "pypi_version": "0.0.19",
+      "total_lines": 3698
+    },
+    "wily": {
+      "cyclomatic_avg": 3.703125,
+      "files_analyzed": 15,
+      "maintainability_index": 71.0278315287666,
+      "total_loc": 4018
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-11-22T21:29:43Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/thorwhalen/mood/actions/runs/45072360813",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T18:54:47.198701Z",
+  "workflow_status": {}
+}
