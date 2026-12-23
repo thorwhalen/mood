@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.8935089111328125,
-  "commit_message": "Labels of text fit without probabilities; the changelog says what saved models give\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "a3480543c55b41339a4fe349030e13a3ab527f99",
+  "collection_duration_seconds": 0.7771224975585938,
+  "commit_message": "Merge a3480543c55b41339a4fe349030e13a3ab527f99 into 7e8623cfd486070ab7e10dfde42cfc615bd966b8",
+  "commit_sha": "10e7bec3ad3711522593279af473636aceeb3b0c",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T19:14:48.845835Z",
+  "timestamp": "2026-12-23T19:14:51.910091Z",
   "workflow_status": {}
 }
