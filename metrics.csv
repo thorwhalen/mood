@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T18:55:14.725308Z
+timestamp,2026-12-23T18:55:25.544630Z
 commit_sha,6d9095f50876f6cd0c865311933a9b6e061af3b7
 commit_message,Merge 8b5b1eacbd93df9afd0833f538458fdbe79c22b6 into 7e8623cfd486070ab7e10dfde42cfc615bd966b8
 python_version,3.10
@@ -31,4 +31,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.7132759094238281
+collection_duration_seconds,0.9654529094696045
