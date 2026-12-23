@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.8355793952941895,
+  "commit_message": "Mood scores do not depend on the batch; ordinal classifiers score the expected rank (#11)\n\n* Mood scores do not depend on the batch; ordinal classifiers score the expected rank\n\n- minmax uses the limits of the predictions for the training data, learned by fit.\n- A classifier of more than two classes scores the expected rank, not the probability\n  of its second class.\n- Cross-validation gives rank correlations, and get_best_model leaves out the models\n  without a value for the metric.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Labels of text fit without probabilities; the changelog says what saved models give\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Say which saved classifiers score anew\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "f2fad08f6bb0b3fb04ce00821e4042a443cecc7e",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 229,
+      "comment_lines_ratio": 0.06189189189189189,
+      "docs_lines": 575,
+      "empty_lines": 677,
+      "empty_lines_ratio": 0.18297297297297296,
+      "files_analyzed": 10,
+      "function_lines": 2995,
+      "function_lines_ratio": 0.8094594594594594,
+      "mean_lines_per_function": 29.362745098039216,
+      "num_classes": 6,
+      "num_functions": 102,
+      "pypi_version": "0.0.19",
+      "total_lines": 3700
+    },
+    "wily": {
+      "cyclomatic_avg": 3.6666666666666665,
+      "files_analyzed": 15,
+      "maintainability_index": 70.91792743367998,
+      "total_loc": 4048
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T19:24:59Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/thorwhalen/mood/actions/runs/51418100402",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T19:26:36.289192Z",
+  "workflow_status": {}
+}
