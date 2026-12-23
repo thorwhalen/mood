@@ -6,6 +6,17 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/);
 each section corresponds to a git version tag (which is also the release
 published to PyPI). Entries are commit subjects and PR titles, verbatim.
 
+## Unreleased
+
+### Changed
+
+- **Mood scores change** for classifiers of more than two classes, such as `ordinal_svm`: the score is the expected rank, scaled to [0, 1]. It was the probability of the second class.
+- **Mood scores change** with `output_transform="minmax"` (`svr`, `ordinal_forest`): the limits are those of the predictions for the training data, learned by `fit`, and scores are cut to [0, 1]. They were the limits of the batch being scored, so one item always got 0.5. A model saved by an earlier version still scores as it did until it is fitted again.
+
+### Fixed
+
+- `cross_validate_models` gives `spearman` and `kendall_tau` for numerical and ordinal models, and `get_best_model` leaves out the models that have no value for the metric (binary classifiers have none). `get_best_model(metric="spearman", use_cv=True)`, as in the README, raised a `TypeError`.
+
 ## [0.0.16] - 2026-05-15
 
 - test: mark from_arrays doctest as skip (uses undefined X, y placeholders)
