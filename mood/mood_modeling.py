@@ -329,8 +329,9 @@ class MoodEstimator(BaseEstimator, TransformerMixin):
         self.model.fit(X_reduced, y)
         self._output_limits = None
         if self.output_transform == "minmax" and not self._scores_probabilities():
-            fitted = self.model.predict(X_reduced)
-            self._output_limits = np.min(fitted), np.max(fitted)
+            fitted = np.asarray(self.model.predict(X_reduced))
+            if np.issubdtype(fitted.dtype, np.number):  # labels of text have no limits
+                self._output_limits = np.min(fitted), np.max(fitted)
         return self
 
     def _scores_probabilities(self) -> bool:
@@ -345,7 +346,8 @@ class MoodEstimator(BaseEstimator, TransformerMixin):
         """
         The mean rank under the class probabilities, scaled to [0, 1].
 
-        The rank of a class is its label when that is a number, else its position.
+        The rank of a class is its label when that is a number, else its position among
+        the sorted labels: encode labels such as "low" and "very low" as numbers.
         """
         n_classes = probabilities.shape[1]
         ranks = np.asarray(getattr(self.model, "classes_", range(n_classes)))

@@ -4,8 +4,9 @@ import pickle
 
 import numpy as np
 import pytest
+from scipy.stats import kendalltau
 from sklearn.linear_model import LogisticRegression, Ridge
-from sklearn.svm import SVR
+from sklearn.svm import SVC, SVR
 
 from mood.mood_modeling import MoodEstimator, MoodModelingManager, OrdinalRandomForest
 
@@ -45,6 +46,24 @@ def test_a_score_beyond_what_was_seen_stays_in_the_range():
 
 def test_a_model_that_says_one_value_scores_in_the_middle():
     assert set(_fitted(Ridge(), np.ones(len(X))).transform(X)) == {0.5}
+
+
+def test_one_prediction_of_a_whole_number_scores_in_the_middle():
+    forest = _fitted(OrdinalRandomForest(n_estimators=10, random_state=0), RANKS)
+    forest._output_limits = None  # as in a model saved without them
+    assert forest.transform(X[:1]).tolist() == [0.5]
+
+
+def test_labels_of_text_can_be_fitted_without_probabilities():
+    labels = np.array(["bad", "good"])[(RAW > 0).astype(int)]
+    mood = _fitted(SVC(), labels, data_type="binary")
+    assert set(mood.predict(X)) == {"bad", "good"}
+
+
+def test_a_threshold_keeps_the_probabilities_out():
+    y = (RAW > 0).astype(int)
+    mood = _fitted(LogisticRegression(), y, data_type="binary", threshold=0.5)
+    assert set(mood.transform(X)) == {0, 1}
 
 
 def test_limits_are_learned_again_at_each_fit():
@@ -120,6 +139,15 @@ def test_the_best_model_is_chosen_among_those_with_the_metric(names):
     best, model = manager.get_best_model(metric="spearman", use_cv=True)
     assert best == max(["classes", "ridge"], key=lambda n: metrics[n]["spearman"])
     assert model.transform(X[:2]).shape == (2,)
+
+
+def test_the_rank_metrics_of_a_fold_are_those_of_scipy():
+    from mood.mood_modeling import _RANK_SCORERS
+
+    model = Ridge().fit(X, RANKS)
+    expected = kendalltau(RANKS, model.predict(X))[0]
+    assert _RANK_SCORERS["kendall_tau"](model, X, RANKS) == pytest.approx(expected)
+    assert _RANK_SCORERS["spearman"](model, X, RANKS) != pytest.approx(expected)
 
 
 def test_a_missing_metric_is_never_the_best():

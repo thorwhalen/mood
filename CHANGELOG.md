@@ -11,7 +11,8 @@ published to PyPI). Entries are commit subjects and PR titles, verbatim.
 ### Changed
 
 - **Mood scores change** for classifiers of more than two classes, such as `ordinal_svm`: the score is the expected rank, scaled to [0, 1]. It was the probability of the second class.
-- **Mood scores change** with `output_transform="minmax"` (`svr`, `ordinal_forest`): the limits are those of the predictions for the training data, learned by `fit`, and scores are cut to [0, 1]. They were the limits of the batch being scored, so one item always got 0.5. A model saved by an earlier version still scores as it did until it is fitted again.
+- **Mood scores change** with `output_transform="minmax"` (`svr`, `ordinal_forest`): the limits are those of the predictions for the training data, learned by `fit`, and scores are cut to [0, 1]. They were the limits of the batch being scored, so an item scored alone always got 0.5 (0 when the predictions are integers, as those of `ordinal_forest`).
+- **Models saved by an earlier version**: classifiers of more than two classes give the new scores at once. The others keep the limits of the batch until they are fitted again; when all of a batch's predictions are the same integer, they now score 0.5 instead of 0.
 
 ### Fixed
 
