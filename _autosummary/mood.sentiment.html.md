@@ -29,7 +29,7 @@ Output: 0.99 (approximately, for a strong positive sentiment)
 * **Returns:**
   Sentiment score (positive for positive sentiment, negative for negative sentiment).
 
-### mood.sentiment.sentiment_analysis(headlines, , analyze=None)
+### mood.sentiment.sentiment_analysis(headlines, `*`, analyze=None)
 
 Score the sentiment of financial-news headlines.
 

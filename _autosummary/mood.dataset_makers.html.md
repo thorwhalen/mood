@@ -12,7 +12,7 @@ Tools to make datasets for training and testing models (for semantic attribute e
 | `parsed_lines`(text_contents)                                                                 |                                                                   |
 | [`text_lines`](#mood.dataset_makers.text_lines)(text)                             | Yield the non-empty, stripped lines of `text`.                    |
 
-### mood.dataset_makers.default_save_key(name, batch_idx=None, , include_subdir_prefix=True, counter_key_format='_{:02.0f}', extension='.txt')
+### mood.dataset_makers.default_save_key(name, batch_idx=None, `*`, include_subdir_prefix=True, counter_key_format='_{:02.0f}', extension='.txt')
 
 Build the storage key for a dataset batch.
 

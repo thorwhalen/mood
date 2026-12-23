@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 21:29 UTC** from commit <a href="https://github.com/thorwhalen/mood/commit/7e8623cfd486070ab7e10dfde42cfc615bd966b8"><code>7e8623c</code></a> on branch <code>main</code>, for **mood 0.0.19** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 19:28 UTC** from commit <a href="https://github.com/thorwhalen/mood/commit/5e1a1bd3f6f67bb99f02942645b242015e78eb38"><code>5e1a1bd</code></a> on branch <code>main</code>, for **mood 0.0.20** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/mood/commit/7e8623cfd486070ab7e10dfde42cfc615bd966b8"><code>7e8623cfd486070ab7e10dfde42cfc615bd966b8</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/mood/commit/5e1a1bd3f6f67bb99f02942645b242015e78eb38"><code>5e1a1bd3f6f67bb99f02942645b242015e78eb38</code></a> |
 | Branch | <code>main</code> |
-| Tags at this commit | <code>0.0.19</code> |
+| Tags at this commit | <code>0.0.20</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/thorwhalen/mood</code> |
 
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/mood</code> |
-| Run | <a href="https://github.com/thorwhalen/mood/actions/runs/45072048028">45072048028</a> |
+| Run | <a href="https://github.com/thorwhalen/mood/actions/runs/51418477980">51418477980</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>a76e215efb8459e5a41ea6de65ccde30b0d67de1</code> (in the history of the built commit) |
+| Event commit | <code>f2fad08f6bb0b3fb04ce00821e4042a443cecc7e</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/mood/0.0.19/">0.0.19</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/mood/0.0.20/">0.0.20</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/mood && cd mood
-git checkout 7e8623cfd486070ab7e10dfde42cfc615bd966b8
-pip install "epythet==0.2.23"
+git checkout 5e1a1bd3f6f67bb99f02942645b242015e78eb38
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

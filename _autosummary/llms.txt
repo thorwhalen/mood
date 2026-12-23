@@ -2,7 +2,6 @@
 
 > Investigations in financial sentiment analysis
 
-
 ## Pages in this subsection
 
 - [mood](mood.html.md): Sentiment analysis for stock market data.

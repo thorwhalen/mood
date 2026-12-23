@@ -69,6 +69,11 @@ Bases: `BaseEstimator`, `TransformerMixin`
 Custom estimator that wraps an underlying model and provides methods to transform
 predictions to mood scores in the [0, 1] range.
 
+The score is the probability of the positive class for a binary classifier, and the
+expected rank for a classifier of more classes. Other predictions go through
+`output_transform`; the limits of `'minmax'` are those of the predictions for the
+data the model was fitted on, so a score does not depend on what else is scored.
+
 #### fit(X, y)
 
 Fit the model to the data.
@@ -174,6 +179,8 @@ Create a MoodModelingManager directly from numpy arrays.
 #### get_best_model(metric='spearman', data_type=None, use_cv=False)
 
 Get the best model based on a specific metric.
+
+Models without a value for the metric are left out.
 
 * **Parameters:**
   * **metric** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Metric to use for comparison
@@ -302,7 +309,7 @@ Calling this method has no effect.
 * **Return type:**
   [`OrdinalRandomForest`](#mood.mood_modeling.OrdinalRandomForest)
 
-#### set_score_request(, sample_weight='$UNCHANGED$')
+#### set_score_request(`*`, sample_weight='$UNCHANGED$')
 
 Configure whether metadata should be requested to be passed to the `score` method.
 

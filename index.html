@@ -271,7 +271,7 @@
 <p>The <code class="docutils literal notranslate"><span class="pre">mood</span></code> package provides a complete pipeline for training machine learning models to detect semantic attributes (or “moods”) in text. Here’s the typical workflow.
 If you already have your training data, you can skip steps 1 and 2.</p>
 <section id="define-your-semantic-attributes">
-<span id="1-define-your-semantic-attributes"></span><h3>1. Define Your Semantic Attributes<a class="headerlink" href="#define-your-semantic-attributes" title="Link to this heading">¶</a></h3>
+<h3>1. Define Your Semantic Attributes<a class="headerlink" href="#define-your-semantic-attributes" title="Link to this heading">¶</a></h3>
 <p>Start by defining the semantic attributes you want to model. These are the “moods” or characteristics you want to detect in text:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">semantic_attributes</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"diplomatic_politeness"</span><span class="p">:</span> <span class="s2">"Diplomatic Politeness (Degree of formality, civility, and ceremonial tone)"</span><span class="p">,</span>
@@ -283,7 +283,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
 </div>
 </section>
 <section id="generate-training-data">
-<span id="2-generate-training-data"></span><h3>2. Generate Training Data<a class="headerlink" href="#generate-training-data" title="Link to this heading">¶</a></h3>
+<h3>2. Generate Training Data<a class="headerlink" href="#generate-training-data" title="Link to this heading">¶</a></h3>
 <p>Use the AI-powered dataset generation to create labeled training examples:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mood.dataset_makers</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_semantic_attributes_dataset</span>
 
@@ -305,7 +305,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
 </div>
 </section>
 <section id="parse-and-prepare-data">
-<span id="3-parse-and-prepare-data"></span><h3>3. Parse and Prepare Data<a class="headerlink" href="#parse-and-prepare-data" title="Link to this heading">¶</a></h3>
+<h3>3. Parse and Prepare Data<a class="headerlink" href="#parse-and-prepare-data" title="Link to this heading">¶</a></h3>
 <p>Convert the raw text data into structured format and compute embeddings:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mood.dataset_makers</span><span class="w"> </span><span class="kn">import</span> <span class="n">parsed_lines</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -328,7 +328,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
 </div>
 </section>
 <section id="train-mood-models">
-<span id="4-train-mood-models"></span><h3>4. Train Mood Models<a class="headerlink" href="#train-mood-models" title="Link to this heading">¶</a></h3>
+<h3>4. Train Mood Models<a class="headerlink" href="#train-mood-models" title="Link to this heading">¶</a></h3>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">MoodModelingManager</span></code> to train and evaluate multiple types of models:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mood.mood_modeling</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoodModelingManager</span>
 
@@ -353,7 +353,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
 </div>
 </section>
 <section id="select-and-deploy-best-model">
-<span id="5-select-and-deploy-best-model"></span><h3>5. Select and Deploy Best Model<a class="headerlink" href="#select-and-deploy-best-model" title="Link to this heading">¶</a></h3>
+<h3>5. Select and Deploy Best Model<a class="headerlink" href="#select-and-deploy-best-model" title="Link to this heading">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fit final models on all data</span>
 <span class="n">manager</span><span class="o">.</span><span class="n">fit_final_models</span><span class="p">()</span>
 
@@ -522,7 +522,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-11-22 21:29 UTC from <a href="https://github.com/thorwhalen/mood/commit/7e8623cfd486070ab7e10dfde42cfc615bd966b8">7e8623c</a> (main) · mood 0.0.19 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 19:28 UTC from <a href="https://github.com/thorwhalen/mood/commit/5e1a1bd3f6f67bb99f02942645b242015e78eb38">5e1a1bd</a> (main) · mood 0.0.20 · <a href="about-this-build.html">about this build</a></p>
         </article>
       </div>
       <footer>
@@ -592,7 +592,7 @@ If you already have your training data, you can skip steps 1 and 2.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=a8acf705"></script>
+</div><script src="_static/documentation_options.js?v=7c40b9fe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

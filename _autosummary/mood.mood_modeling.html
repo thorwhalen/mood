@@ -361,6 +361,10 @@ contain the most important information.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></p>
 <p>Custom estimator that wraps an underlying model and provides methods to transform
 predictions to mood scores in the [0, 1] range.</p>
+<p>The score is the probability of the positive class for a binary classifier, and the
+expected rank for a classifier of more classes. Other predictions go through
+<code class="docutils literal notranslate"><span class="pre">output_transform</span></code>; the limits of <code class="docutils literal notranslate"><span class="pre">'minmax'</span></code> are those of the predictions for the
+data the model was fitted on, so a score does not depend on what else is scored.</p>
 <dl class="field-list simple">
 </dl>
 <dl class="py method">
@@ -517,6 +521,7 @@ predictions to mood scores in the [0, 1] range.</p>
 <dt class="sig sig-object py" id="mood.mood_modeling.MoodModelingManager.get_best_model">
 <span class="sig-name descname"><span class="pre">get_best_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spearman'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mood/mood_modeling.html#MoodModelingManager.get_best_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mood.mood_modeling.MoodModelingManager.get_best_model" title="Link to this definition">¶</a></dt>
 <dd><p>Get the best model based on a specific metric.</p>
+<p>Models without a value for the metric are left out.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -888,7 +893,7 @@ The output y elements will be 1 if and only if the y_col value is in y_is_true_v
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a8acf705"></script>
+</div><script src="../_static/documentation_options.js?v=7c40b9fe"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
