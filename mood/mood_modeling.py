@@ -47,6 +47,22 @@ import warnings
 from contextlib import suppress
 
 
+def _rank_scorer(correlation: Callable) -> Callable:
+    """A sklearn scorer: the rank correlation of a model's predictions with y."""
+
+    def score(model, X, y):
+        return correlation(y, model.predict(X))[0]
+
+    return score
+
+
+#: what sklearn has no scorer for, by the names of the single-split metrics
+_RANK_SCORERS = {
+    "spearman": _rank_scorer(spearmanr),
+    "kendall_tau": _rank_scorer(kendalltau),
+}
+
+
 def class_to_path(obj):
     """Convert an object to a string path.
     This is useful for serialization and deserialization of objects.
@@ -97,23 +113,30 @@ def _sigmoid_transform(x: np.ndarray) -> np.ndarray:
     return expit(x)
 
 
-def _minmax_transform(x: np.ndarray) -> np.ndarray:
+def _minmax_transform(
+    x: np.ndarray, *, limits: tuple[float, float] | None = None
+) -> np.ndarray:
     """
     Scale values to [0, 1] range using min-max scaling.
 
     Args:
         x: Input array to transform
+        limits: The values that become 0 and 1, beyond which values are cut (by default,
+            the smallest and the largest of x)
 
     Returns:
         Array with values scaled to [0, 1] range
+
+    >>> _minmax_transform(np.array([1.0, 2.0, 9.0]), limits=(0, 4)).tolist()
+    [0.25, 0.5, 1.0]
     """
     if x.size == 0:
         return x
 
-    x_min, x_max = np.min(x), np.max(x)
+    x_min, x_max = (np.min(x), np.max(x)) if limits is None else limits
     if x_min == x_max:
-        return np.full_like(x, 0.5)
-    return (x - x_min) / (x_max - x_min)
+        return np.full(x.shape, 0.5)
+    return np.clip((x - x_min) / (x_max - x_min), 0, 1)
 
 
 def _tanh_transform(x: np.ndarray) -> np.ndarray:
@@ -243,6 +266,11 @@ class MoodEstimator(BaseEstimator, TransformerMixin):
     """
     Custom estimator that wraps an underlying model and provides methods to transform
     predictions to mood scores in the [0, 1] range.
+
+    The score is the probability of the positive class for a binary classifier, and the
+    expected rank for a classifier of more classes. Other predictions go through
+    ``output_transform``; the limits of ``'minmax'`` are those of the predictions for the
+    data the model was fitted on, so a score does not depend on what else is scored.
     """
 
     def __init__(
@@ -299,7 +327,33 @@ class MoodEstimator(BaseEstimator, TransformerMixin):
         """
         X_reduced = self.dimension_reducer.transform(X)
         self.model.fit(X_reduced, y)
+        self._output_limits = None
+        if self.output_transform == "minmax" and not self._scores_probabilities():
+            fitted = np.asarray(self.model.predict(X_reduced))
+            if np.issubdtype(fitted.dtype, np.number):  # labels of text have no limits
+                self._output_limits = np.min(fitted), np.max(fitted)
         return self
+
+    def _scores_probabilities(self) -> bool:
+        """Whether the mood scores come from the model's class probabilities."""
+        return (
+            self._is_classifier
+            and hasattr(self.model, "predict_proba")
+            and self.threshold is None
+        )
+
+    def _expected_rank(self, probabilities: np.ndarray) -> np.ndarray:
+        """
+        The mean rank under the class probabilities, scaled to [0, 1].
+
+        The rank of a class is its label when that is a number, else its position among
+        the sorted labels: encode labels such as "low" and "very low" as numbers.
+        """
+        n_classes = probabilities.shape[1]
+        ranks = np.asarray(getattr(self.model, "classes_", range(n_classes)))
+        if not np.issubdtype(ranks.dtype, np.number):
+            ranks = np.arange(n_classes)
+        return probabilities @ ((ranks - ranks[0]) / (ranks[-1] - ranks[0]))
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         """
@@ -327,20 +381,24 @@ class MoodEstimator(BaseEstimator, TransformerMixin):
         X_reduced = self.dimension_reducer.transform(X)
 
         # Get raw predictions
-        if (
-            self._is_classifier
-            and hasattr(self.model, "predict_proba")
-            and self.threshold is None
-        ):
-            # For models with predict_proba, use probability of positive class
+        if self._scores_probabilities():
+            # For models with predict_proba, use probability of positive class, or the
+            # expected rank when there are more than two
             try:
-                y_pred = self.model.predict_proba(X_reduced)[:, 1]
-                return y_pred
+                probabilities = self.model.predict_proba(X_reduced)
+                if probabilities.shape[1] > 2:
+                    return self._expected_rank(probabilities)
+                return probabilities[:, 1]
             except (IndexError, AttributeError):
                 pass
 
         # Use regular predictions
         y_pred = self.model.predict(X_reduced)
+
+        # a model saved before limits were learned has none
+        limits = getattr(self, "_output_limits", None)
+        if self.output_transform == "minmax" and limits is not None:
+            return _minmax_transform(y_pred, limits=limits)
 
         # Apply the selected transform function
         transform_func = self._transform_functions.get(
@@ -878,6 +936,7 @@ class MoodModelingManager:
                         "neg_mean_squared_error",
                         "neg_mean_absolute_error",
                         "r2",
+                        *_RANK_SCORERS,
                     ]
                 elif data_type == "binary":
                     # Only use classification metrics for binary classification
@@ -947,6 +1006,8 @@ class MoodModelingManager:
                             "r2",
                         ]:
                             custom_scoring[metric] = metric
+                        elif metric in _RANK_SCORERS:
+                            custom_scoring[metric] = _RANK_SCORERS[metric]
 
                 # If no appropriate metrics, fall back to a simple one
                 if not custom_scoring:
@@ -1116,6 +1177,8 @@ class MoodModelingManager:
         """
         Get the best model based on a specific metric.
 
+        Models without a value for the metric are left out.
+
         Args:
             metric: Metric to use for comparison
             data_type: Filter by data type (optional)
@@ -1138,9 +1201,9 @@ class MoodModelingManager:
                 if data_type is not None and result["data_type"] != data_type:
                     continue
 
-                score = result["metrics"].get(metric, -float("inf"))
+                score = result["metrics"].get(metric)
 
-                if score > best_score:
+                if score is not None and score > best_score:
                     best_score = score
                     best_model_name = model_name
         else:
@@ -1159,9 +1222,9 @@ class MoodModelingManager:
                 if data_type is not None and result["data_type"] != data_type:
                     continue
 
-                score = result["test_metrics"].get(metric, -float("inf"))
+                score = result["test_metrics"].get(metric)
 
-                if score > best_score:
+                if score is not None and score > best_score:
                     best_score = score
                     best_model_name = model_name
 
